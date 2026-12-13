@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#00463c">
+<title>Osama Mahnashi - Software Engineer</title>
+<meta name="claude:search" content="A bilingual English and Arabic personal portfolio website for a backend software engineer, with a language switch and right-to-left layout. Visitors read an introduction with a live typing terminal, filter four software projects by technology, open project details, browse skills in tabs, and see education, experience, certifications and contact links. Deep green design with smooth scroll animations. Also called a developer portfolio, personal site or online resume.">
+<meta name="description" content="Osama Ali Mahnashi, Software Engineer in Riyadh. Backend development with Python, FastAPI and Flask, Docker and AWS EC2, and AI integration.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--g:#00463c;--g2:#00604f;--lime:#e6f5c8;--coral:#ff6f59;--bg:light-dark(#ffffff,#0b1714);--ink:light-dark(#0f1f1b,#e6efeb);--mute:light-dark(#52635e,#9fb3ab);--line:light-dark(#e1e9e6,#1f302b);--card:light-dark(#f5f9f7,#11221d);--chip:light-dark(#e4eeea,#1a332c);--chipink:light-dark(#0c3a31,#cfe7de);--hero:light-dark(#00463c,#04261f);--shadow:light-dark(0 1px 2px #0000000d,0 14px 34px -14px #00302926,0 1px 2px #0006,0 14px 34px -14px #0009);--body:Inter,"IBM Plex Sans Arabic",system-ui,sans-serif;--disp:"Inter Tight",Inter,"IBM Plex Sans Arabic",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[lang=ar]{--body:"IBM Plex Sans Arabic",Inter,system-ui,sans-serif;--disp:"IBM Plex Sans Arabic","Inter Tight",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:var(--disp);line-height:1.08;margin:0;letter-spacing:-.015em}
+[lang=ar] h1,[lang=ar] h2,[lang=ar] h3{letter-spacing:0;line-height:1.3;font-weight:700}
+[lang=ar] body{line-height:1.8}
+h2{font-size:clamp(30px,4.4vw,46px)}
+a{color:inherit}
+button,a{touch-action:manipulation}
+.wrap{max-width:1200px;margin:0 auto;padding-block:0;padding-inline:max(clamp(16px,4vw,40px),env(safe-area-inset-left))}
+section{padding:clamp(64px,9vw,112px) 0}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.ltr{direction:ltr;unicode-bidi:isolate}
+.kicker{color:var(--coral);font-weight:600;font-size:15px;margin-bottom:12px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:36px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:8px}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+[dir=rtl] .flip{transform:scaleX(-1)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:fixed;inset:0 0 auto;z-index:20;padding-top:env(safe-area-inset-top);transition:background .3s,box-shadow .3s;color:#fff}
+.top.solid{background:color-mix(in srgb,var(--hero) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 #ffffff1a}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font:700 18px var(--disp);text-decoration:none;white-space:nowrap}
+.logo i{font-style:normal;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--coral);color:#1a0e0b;font:700 15px "Inter Tight",sans-serif}
+.nav{display:flex;gap:2px}
+.nav a{position:relative;text-decoration:none;padding:10px 14px;border-radius:8px;font-size:15px;color:#cfe3db;transition:color .2s}
+.nav a:hover,.nav a.on{color:#fff}
+.nav a::after{content:"";position:absolute;inset-inline:14px;bottom:4px;height:2px;border-radius:2px;background:var(--coral);transform:scaleX(0);transition:transform .25s}
+.nav a.on::after{transform:scaleX(1)}
+.acts{display:flex;align-items:center;gap:8px}
+.lang{display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:0 14px;border-radius:999px;border:1.5px solid #ffffff40;background:#ffffff10;color:#fff;font:600 15px var(--body);cursor:pointer;transition:background .2s}
+.lang svg{width:17px;height:17px}
+.lang:hover{background:#ffffff1f}
+.hire{display:inline-flex;align-items:center;min-height:42px;padding:0 18px;border-radius:999px;background:#fff;color:var(--g);font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap;transition:transform .2s}
+@media(hover:hover){.hire:hover{transform:translateY(-1px)}}
+.burger{display:none;width:44px;height:44px;border:0;border-radius:10px;background:#ffffff14;color:#fff;cursor:pointer}
+.burger span{display:block;width:20px;height:2px;background:currentColor;margin:5px auto;transition:transform .25s,opacity .25s}
+.top.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.top.open .burger span:nth-child(2){opacity:0}
+.top.open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media(max-width:900px){
+ .burger{display:block}.hire{display:none}
+ .nav{position:absolute;top:100%;inset-inline:0;flex-direction:column;padding:10px 16px 18px;background:var(--hero);box-shadow:0 20px 30px -10px #0007;transform:translateY(-8px);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+ .top.open .nav{opacity:1;transform:none;pointer-events:auto}
+ .nav a{padding:14px 12px;font-size:17px}.nav a::after{inset-inline:12px auto;width:24px;bottom:8px}
+ .top.open{background:var(--hero)}
+}
+@media(max-width:400px){.logo b{display:none}.lang{padding:0 12px}}
+</style>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="logo" href="#home"><i>OM</i><b>Osama Mahnashi</b></a>
+    <nav class="nav" id="nav" aria-label="Sections">
+      <a href="#projects" data-t="navProjects">Projects</a><a href="#skills" data-t="navSkills">Skills</a><a href="#journey" data-t="navExp">Experience</a><a href="#contact" data-t="navContact">Contact</a>
+    </nav>
+    <div class="acts">
+      <button class="lang" id="lang" type="button" lang="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z"/></svg><span id="langLabel">العربية</span></button>
+      <a class="hire" href="#contact" data-t="hire">Get in touch</a>
+      <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<style>
+.hero{position:relative;overflow:hidden;background:var(--hero);color:#fff;padding:calc(clamp(116px,14vw,164px) + env(safe-area-inset-top)) 0 clamp(64px,9vw,112px)}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff0c 1px,transparent 1px),linear-gradient(90deg,#ffffff0c 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse 80% 70% at 70% 40%,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 80% 70% at 70% 40%,#000 30%,transparent 75%)}
+.glow{position:absolute;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,#ff6f5933,transparent 65%);right:-160px;top:-140px;animation:drift 14s ease-in-out infinite alternate;pointer-events:none}
+.glow.b{background:radial-gradient(circle,#e6f5c824,transparent 65%);left:-220px;right:auto;top:auto;bottom:-300px;animation-duration:18s}
+@keyframes drift{to{transform:translate(-60px,50px) scale(1.08)}}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(36px,5vw,72px);align-items:center}
+.status{display:inline-flex;align-items:center;gap:10px;padding:7px 14px;border-radius:999px;background:#ffffff12;border:1px solid #ffffff1f;font-size:14px;color:#d8ebe3;margin-bottom:22px}
+.status b{flex:none;width:9px;height:9px;border-radius:50%;background:#7fe3a0;box-shadow:0 0 0 0 #7fe3a088;animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 9px #7fe3a000}100%{box-shadow:0 0 0 0 #7fe3a000}}
+.hero h1{font-size:clamp(44px,6.8vw,80px);font-weight:800;line-height:1.05;letter-spacing:-.02em}
+.role{margin-top:16px;font:600 clamp(20px,2.4vw,26px) var(--disp);color:var(--lime);min-height:1.4em}
+.role .cur{display:inline-block;width:2px;height:1em;background:var(--coral);vertical-align:-3px;margin-inline-start:3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero p.lead{font-size:clamp(17px,1.6vw,19px);color:#cfe3db;max-width:34em;margin:20px 0 32px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;font-weight:600;text-decoration:none;font-size:16px;border:0;cursor:pointer;transition:transform .2s,background .2s,box-shadow .2s;font-family:inherit}
+.btn svg{width:18px;height:18px;flex:none}
+.btn.p{background:var(--coral);color:#1a0e0b;box-shadow:0 10px 24px -10px #ff6f59aa}
+.btn.s{background:#ffffff10;color:#fff;box-shadow:inset 0 0 0 1.5px #ffffff40}
+@media(hover:hover){.btn.p:hover{transform:translateY(-2px);box-shadow:0 14px 28px -10px #ff6f59cc}.btn.s:hover{background:#ffffff1c;transform:translateY(-2px)}}
+.btn:active{transform:scale(.97)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:28px;color:#a7c6bb;font-size:15px}
+.meta span{display:inline-flex;align-items:center;gap:7px}
+.meta svg{width:16px;height:16px;flex:none}
+.term{direction:ltr;text-align:left;background:#03201a;border:1px solid #ffffff1c;border-radius:18px;box-shadow:0 40px 80px -30px #000c;overflow:hidden;font-size:clamp(12.5px,1.25vw,14px);transition:transform .5s}
+@media(hover:hover) and (min-width:901px){.term{transform:perspective(1200px) rotateY(-4deg) rotateX(2deg)}[dir=rtl] .term{transform:perspective(1200px) rotateY(4deg) rotateX(2deg)}.term:hover,[dir=rtl] .term:hover{transform:none}}
+.term .bar{display:flex;align-items:center;gap:8px;padding:13px 16px;border-bottom:1px solid #ffffff14;color:#8fb3a7;font-size:13px}
+.dot{width:11px;height:11px;border-radius:50%;background:#ffffff2a}.dot:first-child{background:var(--coral)}.dot:nth-child(2){background:#f5c451}.dot:nth-child(3){background:#7fe3a0}
+.term .bar span:last-child{margin-left:auto}
+.term pre{margin:0;padding:20px 22px;line-height:1.75;color:#d7eae2;white-space:pre-wrap;overflow-wrap:anywhere;min-height:300px}
+.k{color:var(--lime)}.m{color:var(--coral)}.c{color:#7d9e93}.ok{color:#7fe3a0}
+@media(orientation:landscape) and (max-height:520px){.hero{padding-top:calc(96px + env(safe-area-inset-top))}.hero h1{font-size:clamp(40px,6vw,60px)}}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.term{max-width:620px}}
+@media(max-width:420px){.btns .btn{flex:1 1 auto;justify-content:center}.term pre{padding:16px;min-height:280px}}
+</style>
+<section class="hero" id="home">
+  <div class="glow"></div><div class="glow b"></div>
+  <div class="wrap">
+    <div>
+      <div class="status"><b></b><span data-t="status">B.Sc. Computer Science (AI Track), 2026</span></div>
+      <h1>Osama Ali Mahnashi</h1>
+      <div class="role" aria-live="polite"><span id="role">Software Engineer</span><span class="cur"></span></div>
+      <p class="lead" data-t="lead">I build, test and deploy backend and full-stack applications with Python, FastAPI and Flask, and I take projects from system design to production, often with LLM and NLP features built in.</p>
+      <div class="btns">
+        <a class="btn p" href="#projects"><span data-t="viewWork">View my work</span><svg class="flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn s" href="https://github.com/OSM-21" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>GitHub</a>
+        <a class="btn s" href="https://linkedin.com/in/osama-mahnashi" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2ZM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2ZM7.1 20.5H3.5V9h3.6v11.5Z"/></svg>LinkedIn</a>
+      </div>
+      <div class="meta">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-t="loc">Riyadh, Saudi Arabia</span></span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z"/></svg><span data-t="langs">English (fluent) · Arabic (native)</span></span>
+      </div>
+    </div>
+    <div class="term" aria-label="Fahim">
+      <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="mono">fahim · AWS EC2</span></div>
+      <pre class="mono" id="term"></pre>
+    </div>
+  </div>
+</section>
+
+<style>
+.stats{background:var(--lime);color:#0c2a23}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding-block:30px}
+.stats div{border-inline-start:2px solid #00463c33;padding-inline-start:16px}
+.stats b{display:block;font:800 clamp(30px,3.8vw,42px)/1.15 "Inter Tight",sans-serif;color:var(--g)}
+.stats span{font-size:15px}
+.stats b span{font-size:inherit}
+@media(max-width:760px){.stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.stats span{font-size:14px}}
+</style>
+<div class="stats">
+  <div class="wrap">
+    <div><b class="ltr"><span class="count" data-to="4">4</span></b><span data-t="st1">complete projects, design to production</span></div>
+    <div><b class="ltr"><span class="count" data-to="4">4</span></b><span data-t="st2">IBM / Coursera certifications (2026)</span></div>
+    <div><b class="ltr">&lt;<span class="count" data-to="5">5</span>s</b><span data-t="st3">structured JSON response time in Fahim</span></div>
+    <div><b class="ltr"><span class="count" data-to="2">2</span></b><span data-t="st4">languages: Arabic and English</span></div>
+  </div>
+</div>
+
+<style>
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 15px var(--body);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.filters button:hover{border-color:var(--g2)}
+.filters button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.proj{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(22px,3vw,30px);display:flex;flex-direction:column;gap:14px;transition:transform .3s,box-shadow .3s,border-color .3s,opacity .35s}
+@media(hover:hover){.proj:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--g2) 40%,var(--line))}}
+.proj.hide{display:none!important}
+.proj.feat{grid-column:1/-1;background:linear-gradient(135deg,var(--g),#00352d);color:#fff;border-color:transparent;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px}
+.proj .top2{display:flex;justify-content:space-between;align-items:center;gap:8px 12px;flex-wrap:wrap}
+.badge{font-size:13px;font-weight:600;padding:5px 11px;border-radius:999px;background:#ff6f591f;color:light-dark(#c2412e,#ff8a78)}
+.proj.feat .badge{background:#ff6f5933;color:#ffd0c8}
+.date{font-size:14px;color:var(--mute)}
+.proj.feat .date{color:#b6d2c8}
+.proj h3{font-size:clamp(22px,2.4vw,30px)}
+.proj p{margin:0;color:var(--mute)}
+.proj.feat p{color:#d5e6df}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chips span{font-size:13px;padding:5px 11px;border-radius:999px;background:var(--chip);color:var(--chipink);direction:ltr}
+.proj.feat .chips span{background:#ffffff1a;color:var(--lime)}
+.more{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 4px;border:0;background:none;color:light-dark(var(--g),var(--lime));font:600 15px var(--body);cursor:pointer}
+.more svg{width:16px;height:16px;transition:transform .3s}
+.more[aria-expanded=true] svg{transform:rotate(180deg)}
+.det{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+.det.open{grid-template-rows:1fr}
+.det>div{overflow:hidden}
+.det ul{margin:4px 0 0;padding-inline-start:20px;display:grid;gap:8px}
+.feat .side{display:flex;flex-direction:column;gap:16px;justify-content:center;background:#ffffff0d;border:1px solid #ffffff1a;border-radius:16px;padding:22px}
+.feat .side h4{margin:0;font:600 14px var(--body);color:#b6d2c8}
+.feat .side ul{margin:0;padding-inline-start:20px;display:grid;gap:8px}
+.empty{display:none;color:var(--mute);padding:30px 0}
+@media(max-width:860px){.proj.feat{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:700px){.grid:not(.filtered) .proj:not(.feat):last-child:nth-child(even){grid-column:1/-1}}
+@media(max-width:699px){.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="projects">
+  <div class="wrap">
+    <div class="head rv">
+      <div><div class="kicker" data-t="kProj">Selected work</div><h2 data-t="hProj">Four projects, each shipped end to end</h2></div>
+      <div class="filters" id="filters" role="group"></div>
+    </div>
+    <div class="grid" id="plist"></div>
+    <p class="empty" id="empty" data-t="empty">No project matches this filter.</p>
+  </div>
+</section>
+
+<style>
+.skills{background:var(--card);border-block:1px solid var(--line)}
+.sk{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.tabs{display:flex;flex-direction:column;gap:6px}
+.tabs button{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;padding:0 18px;border-radius:14px;border:1px solid transparent;background:none;color:var(--mute);font:600 16px var(--body);cursor:pointer;text-align:start;transition:background .2s,color .2s}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink);border-color:var(--line);box-shadow:var(--shadow)}
+.tabs small{font-weight:500;font-size:13px;color:var(--mute);background:var(--chip);border-radius:999px;padding:2px 9px}
+.panel{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:clamp(22px,3vw,34px);min-height:220px}
+.panel h3{font-size:24px;margin-bottom:6px}
+.panel p{margin:0 0 22px;color:var(--mute)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.tiles span{display:flex;align-items:center;gap:10px;padding:14px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-weight:500;animation:pop .4s both}
+.tiles span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--coral);flex:none}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+@media(max-width:760px){.sk{grid-template-columns:minmax(0,1fr)}.tabs{flex-direction:row;overflow-x:auto;padding-bottom:4px}.tabs button{flex:none}}
+</style>
+<section class="skills" id="skills">
+  <div class="wrap">
+    <div class="head rv"><div><div class="kicker" data-t="kSk">Toolbox</div><h2 data-t="hSk">Backend first, with AI where it helps</h2></div></div>
+    <div class="sk rv">
+      <div class="tabs" role="tablist" id="tabs"></div>
+      <div class="panel" role="tabpanel" id="panel" tabindex="0"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px)}
+.tl{position:relative;padding-inline-start:30px;display:grid;gap:22px}
+.tl::before{content:"";position:absolute;inset-inline-start:7px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.tl .item{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.tl .item::before{content:"";position:absolute;inset-inline-start:-29px;top:24px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--coral)}
+.tl small{color:var(--coral);font-weight:600;font-size:14px}
+.tl h3{font-size:20px;margin:6px 0 4px}
+.tl .where{color:var(--ink);font-weight:500;margin:0 0 8px}
+.tl ul{margin:0;padding-inline-start:18px;color:var(--mute);display:grid;gap:4px}
+.certs{display:grid;gap:12px}
+.cert{display:flex;gap:14px;align-items:center;padding:16px 18px;border:1px solid var(--line);border-radius:16px;transition:transform .25s,border-color .25s}
+@media(hover:hover){.cert:hover{transform:translateX(4px);border-color:color-mix(in srgb,var(--g2) 45%,var(--line))}[dir=rtl] .cert:hover{transform:translateX(-4px)}}
+.cert i{font-style:normal;flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--g);color:var(--lime);font:700 13px "Inter Tight",sans-serif}
+.cert b{display:block;font-weight:600;line-height:1.35}
+.cert small{color:var(--mute);font-size:14px}
+.sub{font-size:clamp(24px,3vw,30px);margin-bottom:24px}
+@media(max-width:759px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="journey">
+  <div class="wrap">
+    <div class="head rv"><div><div class="kicker" data-t="kJ">Background</div><h2 data-t="hJ">Education, experience and certifications</h2></div></div>
+    <div class="two">
+      <div class="rv">
+        <h3 class="sub" data-t="timeline">Timeline</h3>
+        <div class="tl">
+          <div class="item"><small data-t="intDate">Jun 2025 – Aug 2025</small><h3 data-t="intRole">IT Support &amp; Data Management Intern</h3><p class="where" data-t="intWhere">Primary Health Care Center, Jazan</p>
+            <ul><li data-t="int1">Maintained institutional records in structured database systems, ensuring data accuracy and consistency.</li><li data-t="int2">Streamlined data-entry workflows with staff, reducing manual errors.</li><li data-t="int3">Provided hardware and IT infrastructure support.</li></ul></div>
+          <div class="item"><small>2022 – 2026</small><h3 data-t="degree">B.Sc. Computer Science, AI Track</h3><p class="where" data-t="uni">Jazan University</p>
+            <ul><li data-t="club">Member, Engineering &amp; Computer Science Club.</li></ul></div>
+        </div>
+      </div>
+      <div class="rv">
+        <h3 class="sub" data-t="certs">Certifications</h3>
+        <div class="certs" id="clist"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.contact{padding-top:0}
+.cta{position:relative;overflow:hidden;background:var(--hero);color:#fff;border-radius:28px;padding:clamp(28px,6vw,72px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center}
+.cta::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,#ff6f5940,transparent 65%);inset-inline-end:-120px;bottom:-200px;pointer-events:none}
+.cta h2{font-size:clamp(30px,4.2vw,48px)}
+.cta p{color:#cfe3db;font-size:18px;margin:14px 0 0;max-width:30em}
+.links{position:relative;z-index:1;display:grid;gap:10px}
+.link{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;background:#ffffff0f;border:1px solid #ffffff1f;text-decoration:none;color:#fff;transition:background .2s,transform .2s}
+@media(hover:hover){.link:hover{background:#ffffff1c;transform:translateY(-2px)}}
+.link:active{background:#ffffff1c}
+.link i{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:#ffffff14}
+.link i svg{width:20px;height:20px}
+.link span{display:grid;line-height:1.35}
+.link small{color:#a7c6bb;font-size:13px}
+.link b{font-weight:600;overflow-wrap:anywhere;direction:ltr}
+.copy{margin-inline-start:auto;flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:0;background:var(--coral);color:#1a0e0b;font:600 14px var(--body);cursor:pointer}
+@media(max-width:860px){.cta{grid-template-columns:minmax(0,1fr)}}
+footer{padding:28px 0 max(28px,env(safe-area-inset-bottom));color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.toTop{position:fixed;inset-inline-end:max(20px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));z-index:15;width:48px;height:48px;border-radius:50%;border:0;background:var(--g);color:#fff;box-shadow:0 10px 24px -8px #0008;cursor:pointer;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .3s,transform .3s}
+.toTop.show{opacity:1;transform:none;pointer-events:auto}
+.toTop svg{width:20px;height:20px}
+.toast{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom));max-width:calc(100% - 32px);text-align:center;z-index:30;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:500;font-size:15px;pointer-events:none;transition:opacity .25s,transform .25s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.progress{position:fixed;top:0;inset-inline:0;height:3px;transform-origin:0 50%;transform:scaleX(0);background:var(--coral);z-index:25}
+[dir=rtl] .progress{transform-origin:100% 50%}
+[dir=rtl] .stats b,[dir=rtl] .cert b,[dir=rtl] .link b{text-align:right}
+</style>
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="cta rv">
+      <div>
+        <div class="kicker" data-t="kC">Contact</div>
+        <h2 data-t="hC">Let's build something useful together</h2>
+        <p data-t="pC">Based in Riyadh, Saudi Arabia. The quickest way to reach me is by email.</p>
+      </div>
+      <div class="links">
+        <div class="link"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></i><span><small data-t="email">Email</small><b><a href="mailto:osama.mhnashi@gmail.com" style="text-decoration:none">osama.mhnashi@gmail.com</a></b></span><button class="copy" id="cp" type="button" data-t="copy">Copy</button></div>
+        <a class="link" href="https://github.com/OSM-21" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg></i><span><small>GitHub</small><b>github.com/OSM-21</b></span></a>
+        <a class="link" href="https://linkedin.com/in/osama-mahnashi" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2ZM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2ZM7.1 20.5H3.5V9h3.6v11.5Z"/></svg></i><span><small>LinkedIn</small><b>linkedin.com/in/osama-mahnashi</b></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap"><span class="ltr">© 2026 Osama Ali Mahnashi</span><span data-t="foot">Software Engineer · Riyadh</span></div></footer>
+<div class="progress" id="prog"></div>
+<button class="toTop" id="toTop" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id);
+
+/* ---------- text in both languages (facts from the CV only) ---------- */
+const T={
+ en:{title:'Osama Mahnashi - Software Engineer',desc:'Osama Ali Mahnashi, Software Engineer in Riyadh. Backend development with Python, FastAPI and Flask, Docker and AWS EC2, and AI integration.',
+  navProjects:'Projects',navSkills:'Skills',navExp:'Experience',navContact:'Contact',hire:'Get in touch',navLabel:'Sections',menuOpen:'Open menu',menuClose:'Close menu',toTop:'Back to top',
+  status:'B.Sc. Computer Science (AI Track), 2026',
+  lead:'I build, test and deploy backend and full-stack applications with Python, FastAPI and Flask, and I take projects from system design to production, often with LLM and NLP features built in.',
+  viewWork:'View my work',loc:'Riyadh, Saudi Arabia',langs:'English (fluent) · Arabic (native)',
+  st1:'complete projects, design to production',st2:'IBM / Coursera certifications (2026)',st3:'structured JSON response time in Fahim',st4:'languages: Arabic and English',
+  kProj:'Selected work',hProj:'Four projects, each shipped end to end',empty:'No project matches this filter.',filterLabel:'Filter projects',
+  show:'Show details',hide:'Hide details',built:'What I built',
+  kSk:'Toolbox',hSk:'Backend first, with AI where it helps',tabsLabel:'Skill groups',
+  kJ:'Background',hJ:'Education, experience and certifications',timeline:'Timeline',certs:'Certifications',
+  intDate:'Jun 2025 – Aug 2025',intRole:'IT Support & Data Management Intern',intWhere:'Primary Health Care Center, Jazan',
+  int1:'Maintained institutional records in structured database systems, ensuring data accuracy and consistency.',int2:'Streamlined data-entry workflows with staff, reducing manual errors.',int3:'Provided hardware and IT infrastructure support.',
+  degree:'B.Sc. Computer Science, AI Track',uni:'Jazan University',club:'Member, Engineering & Computer Science Club.',
+  kC:'Contact',hC:"Let's build something useful together",pC:'Based in Riyadh, Saudi Arabia. The quickest way to reach me is by email.',
+  email:'Email',copy:'Copy',copied:'Email copied',copyFail:'Copy is blocked here. The address is shown next to the button.',foot:'Software Engineer · Riyadh',
+  switchTo:'العربية',roles:['Software Engineer','Backend Developer','REST API Builder','AI Integration'],
+  filters:['All','FastAPI','Flask','AI / LLM','Docker & AWS']},
+ ar:{title:'Osama Mahnashi - مهندس برمجيات',desc:'Osama Ali Mahnashi، مهندس برمجيات في الرياض. تطوير Backend باستخدام Python وFastAPI وFlask، وDocker وAWS EC2، ودمج الذكاء الاصطناعي.',
+  navProjects:'المشاريع',navSkills:'المهارات',navExp:'الخبرة',navContact:'تواصل',hire:'تواصل معي',navLabel:'الأقسام',menuOpen:'فتح القائمة',menuClose:'إغلاق القائمة',toTop:'العودة للأعلى',
+  status:'بكالوريوس علوم الحاسب (مسار الذكاء الاصطناعي)، 2026',
+  lead:'أبني وأختبر وأنشر تطبيقات Backend وFull-stack باستخدام Python وFastAPI وFlask، وأوصل المشاريع من تصميم النظام إلى بيئة الإنتاج، وكثير منها فيه ميزات LLM وNLP.',
+  viewWork:'اطّلع على أعمالي',loc:'الرياض، المملكة العربية السعودية',langs:'الإنجليزية (بطلاقة) · العربية (اللغة الأم)',
+  st1:'مشاريع مكتملة من التصميم إلى الإنتاج',st2:'شهادات من IBM / Coursera (2026)',st3:'زمن إرجاع JSON منظم في Fahim',st4:'لغتان: العربية والإنجليزية',
+  kProj:'أعمال مختارة',hProj:'أربعة مشاريع، كل واحد منها مكتمل من البداية للنهاية',empty:'لا يوجد مشروع يطابق هذا التصنيف.',filterLabel:'تصفية المشاريع',
+  show:'عرض التفاصيل',hide:'إخفاء التفاصيل',built:'ما بنيته',
+  kSk:'الأدوات',hSk:'Backend أولًا، والذكاء الاصطناعي حيث يفيد',tabsLabel:'مجموعات المهارات',
+  kJ:'الخلفية',hJ:'التعليم والخبرة والشهادات',timeline:'المسيرة',certs:'الشهادات',
+  intDate:'يونيو 2025 – أغسطس 2025',intRole:'متدرب دعم تقني وإدارة بيانات',intWhere:'مركز الرعاية الصحية الأولية، جازان',
+  int1:'حافظت على سجلات المؤسسة في أنظمة قواعد بيانات منظمة، مع ضمان دقة البيانات واتساقها.',int2:'حسّنت سير عمل إدخال البيانات مع الموظفين، مما قلّل الأخطاء اليدوية.',int3:'قدّمت دعمًا للأجهزة والبنية التحتية التقنية.',
+  degree:'بكالوريوس علوم الحاسب، مسار الذكاء الاصطناعي',uni:'جامعة جازان',club:'عضو في نادي الهندسة وعلوم الحاسب.',
+  kC:'تواصل',hC:'لنبنِ شيئًا مفيدًا معًا',pC:'مقيم في الرياض، المملكة العربية السعودية. أسرع طريقة للتواصل معي هي البريد الإلكتروني.',
+  email:'البريد الإلكتروني',copy:'نسخ',copied:'تم نسخ البريد',copyFail:'النسخ غير متاح هنا، والعنوان ظاهر بجانب الزر.',foot:'مهندس برمجيات · الرياض',
+  switchTo:'English',roles:['مهندس برمجيات','مطوّر Backend','بناء REST APIs','دمج الذكاء الاصطناعي'],
+  filters:['الكل','FastAPI','Flask','ذكاء اصطناعي / LLM','Docker وAWS']}
+};
+const projects=[
+ {feat:1,cats:['fastapi','cloud','ai'],name:'Fahim',tech:['Python','FastAPI','REST API','Docker','AWS EC2','JavaScript'],
+  en:{tag:'Bilingual Document Intelligence REST API',date:'Jun 2026',desc:'A production RESTful API for Arabic and English documents, deployed on AWS EC2 with a live public endpoint.',
+   pts:['Designed and deployed a production RESTful API on AWS EC2, containerized with Docker','Built 3 endpoints (text analysis, summarization, entity recognition) returning structured JSON in under 5 seconds','Developed a responsive web front end in JavaScript and published Swagger / OpenAPI documentation']},
+  ar:{tag:'REST API ثنائي اللغة لتحليل المستندات',date:'يونيو 2026',desc:'واجهة RESTful API في بيئة الإنتاج لتحليل المستندات العربية والإنجليزية، منشورة على AWS EC2 برابط عام مباشر.',
+   pts:['صممت ونشرت RESTful API في بيئة الإنتاج على AWS EC2 داخل حاوية Docker','بنيت 3 نقاط وصول (تحليل النص، التلخيص، استخراج الكيانات) ترجع JSON منظمًا في أقل من 5 ثوانٍ','طوّرت واجهة ويب متجاوبة بـ JavaScript ونشرت توثيق Swagger / OpenAPI']}},
+ {cats:['flask','ai'],name:{en:'Jazan University Smart Chatbot',ar:'الشات بوت الذكي لجامعة جازان'},tech:['Python','Flask','SQLite','SQLAlchemy','FAISS','Sentence-Transformers'],
+  en:{tag:'Graduation project',date:'2025 – 2026',desc:'A full-stack web application that answers questions from a verified knowledge base.',
+   pts:['Flask backend, SQLite database with SQLAlchemy ORM, user authentication and conversation history','Admin dashboard with usage analytics and logging of unanswered queries','Hybrid search: intent classification and semantic search with FAISS over a verified knowledge base']},
+  ar:{tag:'مشروع التخرج',date:'2025 – 2026',desc:'تطبيق ويب متكامل (Full-stack) يجيب على الأسئلة من قاعدة معرفة موثقة.',
+   pts:['Backend بـ Flask، وقاعدة بيانات SQLite مع SQLAlchemy ORM، وتسجيل دخول المستخدمين وسجل المحادثات','لوحة تحكم للمشرف فيها إحصائيات الاستخدام وتسجيل الأسئلة التي لم تجد إجابة','بحث هجين: تصنيف النية وبحث دلالي بـ FAISS على قاعدة معرفة موثقة']}},
+ {cats:['fastapi','ai'],name:'Baseer',tech:['Python','FastAPI','API Integration','Multi-Agent Architecture'],
+  en:{tag:'Financial Intelligence Platform',date:'Jun 2026',desc:'A financial intelligence platform with a modular architecture.',
+   pts:['Separate components for data retrieval, analysis and report generation','Integrated external APIs: Tavily and Groq (Llama 3.3 70B)','Interactive dashboard with live indicators and a risk matrix']},
+  ar:{tag:'منصة ذكاء مالي',date:'يونيو 2026',desc:'منصة ذكاء مالي بمعمارية معيارية (Modular).',
+   pts:['مكونات منفصلة لجلب البيانات والتحليل وتوليد التقارير','دمج واجهات برمجية خارجية: Tavily وGroq (Llama 3.3 70B)','لوحة تفاعلية فيها مؤشرات مباشرة ومصفوفة مخاطر']}},
+ {cats:['flask','ai'],name:'AI Meeting Reporter',tech:['Python','Flask','PDF Generation','LLM'],
+  en:{tag:'Transcripts to structured reports',date:'May 2026',desc:'A web application that converts Arabic or English meeting transcripts into structured PDF reports in under 30 seconds.',
+   pts:['Extracts action items, decisions and risks','Produces a structured PDF report']},
+  ar:{tag:'من محاضر الاجتماعات إلى تقارير منظمة',date:'مايو 2026',desc:'تطبيق ويب يحوّل محاضر الاجتماعات العربية أو الإنجليزية إلى تقارير PDF منظمة في أقل من 30 ثانية.',
+   pts:['يستخرج المهام والقرارات والمخاطر','ينتج تقرير PDF منظمًا']}}
+];
+const fkeys=['all','fastapi','flask','ai','cloud'];
+const skills=[
+ [{en:'Languages',ar:'لغات البرمجة'},{en:'The languages I write in.',ar:'اللغات التي أكتب بها.'},['Python','Java','SQL','JavaScript','HTML','CSS']],
+ [{en:'Backend & frameworks',ar:'Backend وأطر العمل'},{en:'For building and documenting APIs and web apps.',ar:'لبناء وتوثيق الواجهات البرمجية وتطبيقات الويب.'},['FastAPI','Flask','REST APIs','SQLAlchemy','Swagger / OpenAPI']],
+ [{en:'Tools & cloud',ar:'الأدوات والسحابة'},{en:'For version control, packaging and deployment.',ar:'لإدارة نسخ الكود والتغليف والنشر.'},['Git','GitHub','Docker','AWS EC2']],
+ [{en:'Databases',ar:'قواعد البيانات'},{en:'For storing and searching data.',ar:'لتخزين البيانات والبحث فيها.'},['SQLite','Relational Database Design','FAISS']],
+ [{en:'AI / ML',ar:'الذكاء الاصطناعي وتعلم الآلة'},{en:'For adding intelligence to products.',ar:'لإضافة الذكاء إلى المنتجات.'},['LLM Integration','RAG','NLP','LangChain','Keras','NumPy','Pandas']]
+];
+const certs=['IBM Machine Learning Professional Certificate','Generative AI with RAG and LangChain','Deep Learning and Neural Networks with Keras','Supervised Machine Learning: Classification'];
+
+let L='en',tab=0,filter='all';
+const pick=v=>typeof v==='string'?v:v[L];
+
+/* ---------- header, scroll, menu ---------- */
+const top=$('top'),burger=$('burger'),nav=$('nav'),prog=$('prog'),toTop=$('toTop');
+const onScroll=()=>{const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;top.classList.toggle('solid',y>20);prog.style.transform='scaleX('+(h>0?y/h:0)+')';toTop.classList.toggle('show',y>700)};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+const setMenu=o=>{top.classList.toggle('open',o);burger.setAttribute('aria-expanded',o);burger.setAttribute('aria-label',T[L][o?'menuClose':'menuOpen'])};
+burger.addEventListener('click',()=>setMenu(!top.classList.contains('open')));
+nav.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
+toTop.addEventListener('click',()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'}));
+const links=[...nav.querySelectorAll('a')];
+const secObs=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+['projects','skills','journey','contact'].forEach(id=>secObs.observe($(id)));
+
+/* ---------- rotating role ---------- */
+const roleEl=$('role');let rTimer,r=0,ri=0,del=false;
+const roleTick=()=>{
+  const list=T[L].roles,w=list[r%list.length];
+  if(!del){ri++;roleEl.textContent=w.slice(0,ri);if(ri>=w.length){del=true;rTimer=setTimeout(roleTick,2200);return}rTimer=setTimeout(roleTick,70)}
+  else{ri--;roleEl.textContent=w.slice(0,ri);if(ri<=0){del=false;r=(r+1)%list.length;rTimer=setTimeout(roleTick,300);return}rTimer=setTimeout(roleTick,40)}
+};
+const startRoles=()=>{clearTimeout(rTimer);r=0;ri=T[L].roles[0].length;del=false;roleEl.textContent=T[L].roles[0];if(!reduce){del=true;rTimer=setTimeout(roleTick,2400)}};
+
+/* ---------- typing terminal (stays in English: it is code) ---------- */
+const lines=[['c','# Fahim: bilingual document intelligence REST API'],['ok','✓ deployed on AWS EC2 · live public endpoint'],['',''],['k','endpoints'],['','  ├─ text analysis'],['','  ├─ summarization'],['','  └─ entity recognition'],['',''],['ok','✓ structured JSON in under 5 seconds'],['ok','✓ Swagger / OpenAPI documentation'],['ok','✓ responsive JavaScript front end']];
+const term=$('term');
+const render=n=>lines.map(([c,t],j)=>j<n.line?'<span class="'+c+'">'+esc(t)+'</span>':j===n.line?'<span class="'+c+'">'+esc(t.slice(0,n.ch))+'</span><span class="m">▍</span>':'').join('\n');
+if(reduce)term.innerHTML=lines.map(([c,t])=>'<span class="'+c+'">'+esc(t)+'</span>').join('\n');
+else{const st={line:0,ch:0};const type=()=>{if(st.line>=lines.length){term.innerHTML=render(st);return}const t=lines[st.line][1];if(st.ch<t.length){st.ch++;term.innerHTML=render(st);setTimeout(type,14)}else{st.line++;st.ch=0;term.innerHTML=render(st);setTimeout(type,120)}};setTimeout(type,500)}
+
+/* ---------- projects ---------- */
+const chips=a=>'<div class="chips">'+a.map(t=>'<span>'+esc(t)+'</span>').join('')+'</div>';
+const chev='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>';
+const plist=$('plist');
+const drawProjects=()=>{
+  const open=new Set([...plist.querySelectorAll('.more[aria-expanded=true]')].map(b=>b.getAttribute('aria-controls')));
+  plist.innerHTML=projects.map((p,k)=>{
+    const t=p[L],name=pick(p.name);
+    const head='<div class="top2"><span class="badge">'+esc(t.tag)+'</span><span class="date">'+esc(t.date)+'</span></div><h3>'+esc(name)+'</h3><p>'+esc(t.desc)+'</p>';
+    const list='<ul>'+t.pts.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
+    const hidden=filter!=='all'&&!p.cats.includes(filter)?' hide':'';
+    if(p.feat)return '<article class="proj feat rv in'+hidden+'" data-cats="'+p.cats.join(' ')+'"><div style="display:flex;flex-direction:column;gap:16px">'+head+chips(p.tech)+'</div><div class="side"><h4>'+esc(T[L].built)+'</h4>'+list+'</div></article>';
+    const o=open.has('d'+k);
+    return '<article class="proj rv'+(plist.dataset.drawn?' in':'')+hidden+'" data-cats="'+p.cats.join(' ')+'">'+head+chips(p.tech)+'<button class="more" type="button" aria-expanded="'+o+'" aria-controls="d'+k+'"><span>'+esc(T[L][o?'hide':'show'])+'</span>'+chev+'</button><div class="det'+(o?' open':'')+'" id="d'+k+'"><div>'+list+'</div></div></article>';
+  }).join('');
+  if(!plist.dataset.drawn){plist.dataset.drawn=1;plist.querySelectorAll('.rv:not(.in)').forEach((el,k)=>{el.style.transitionDelay=(k%2)*90+'ms';rvObs.observe(el)})}
+  const shown=plist.querySelectorAll('.proj:not(.hide)').length;
+  $('empty').style.display=shown?'none':'block';
+  plist.classList.toggle('filtered',filter!=='all');
+};
+plist.addEventListener('click',e=>{
+  const b=e.target.closest('.more');if(!b)return;
+  const o=b.getAttribute('aria-expanded')!=='true';
+  b.setAttribute('aria-expanded',o);b.querySelector('span').textContent=T[L][o?'hide':'show'];
+  $(b.getAttribute('aria-controls')).classList.toggle('open',o);
+});
+const fbox=$('filters');
+const drawFilters=()=>{fbox.setAttribute('aria-label',T[L].filterLabel);fbox.innerHTML=fkeys.map((k,j)=>'<button type="button" data-f="'+k+'" aria-pressed="'+(k===filter)+'">'+esc(T[L].filters[j])+'</button>').join('')};
+fbox.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filter=b.dataset.f;fbox.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawProjects()});
+
+/* ---------- skills tabs ---------- */
+const tabs=$('tabs'),panel=$('panel');
+const drawTabs=()=>{tabs.setAttribute('aria-label',T[L].tabsLabel);tabs.innerHTML=skills.map(([n,,a],j)=>'<button role="tab" id="t'+j+'" aria-selected="'+(j===tab)+'" aria-controls="panel" tabindex="'+(j===tab?0:-1)+'">'+esc(n[L])+'<small>'+a.length+'</small></button>').join('');showTab(tab,false)};
+const showTab=(j,scroll)=>{
+  tab=j;
+  tabs.querySelectorAll('button').forEach((b,k)=>{b.setAttribute('aria-selected',k===j);b.tabIndex=k===j?0:-1});
+  const [n,d,a]=skills[j];
+  panel.setAttribute('aria-labelledby','t'+j);
+  panel.innerHTML='<h3>'+esc(n[L])+'</h3><p>'+esc(d[L])+'</p><div class="tiles">'+a.map((s,k)=>'<span style="animation-delay:'+k*45+'ms">'+esc(s)+'</span>').join('')+'</div>';
+  if(scroll&&innerWidth<760)tabs.children[j].scrollIntoView({block:'nearest',inline:'nearest'});
+};
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)showTab(+b.id.slice(1),true)});
+tabs.addEventListener('keydown',e=>{
+  const rtl=L==='ar',fw=rtl?'ArrowLeft':'ArrowRight',bw=rtl?'ArrowRight':'ArrowLeft';
+  let n=tab;if(e.key===fw||e.key==='ArrowDown')n=(tab+1)%skills.length;else if(e.key===bw||e.key==='ArrowUp')n=(tab-1+skills.length)%skills.length;else return;
+  e.preventDefault();showTab(n,true);tabs.children[n].focus();
+});
+
+/* ---------- certifications (official names stay in English) ---------- */
+$('clist').innerHTML=certs.map(c=>'<div class="cert"><i>IBM</i><span><b dir="ltr">'+esc(c)+'</b><small class="ltr">IBM / Coursera · 2026</small></span></div>').join('');
+
+/* ---------- reveal on scroll + count up ---------- */
+const rvObs=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');rvObs.unobserve(en.target)}}),{threshold:.12});
+const cObs=new IntersectionObserver(es=>es.forEach(en=>{
+  if(!en.isIntersecting)return;cObs.unobserve(en.target);
+  const el=en.target,to=+el.dataset.to;if(reduce)return;
+  let s=null;const run=t=>{s??=t;const p=Math.min((t-s)/900,1);el.textContent=Math.round(to*(1-(1-p)**3));if(p<1)requestAnimationFrame(run)};
+  el.textContent='0';requestAnimationFrame(run);
+}),{threshold:.6});
+document.querySelectorAll('.count').forEach(el=>cObs.observe(el));
+
+/* ---------- language switch ---------- */
+const applyLang=l=>{
+  L=l;const t=T[l],html=document.documentElement;
+  html.lang=l;html.dir=l==='ar'?'rtl':'ltr';
+  document.title=t.title;document.querySelector('meta[name=description]').content=t.desc;
+  document.querySelectorAll('[data-t]').forEach(el=>{const v=t[el.dataset.t];if(v!=null)el.textContent=v});
+  $('langLabel').textContent=t.switchTo;$('lang').lang=l==='ar'?'en':'ar';$('lang').setAttribute('aria-label',l==='ar'?'Switch to English':'التبديل إلى العربية');
+  nav.setAttribute('aria-label',t.navLabel);toTop.setAttribute('aria-label',t.toTop);burger.setAttribute('aria-label',t[top.classList.contains('open')?'menuClose':'menuOpen']);
+  drawFilters();drawProjects();drawTabs();startRoles();
+  try{localStorage.setItem('lang',l)}catch(e){}
+};
+$('lang').addEventListener('click',()=>applyLang(L==='en'?'ar':'en'));
+let start='en';
+try{const s=localStorage.getItem('lang');if(s==='ar'||s==='en')start=s;else if((navigator.language||'').toLowerCase().startsWith('ar'))start='ar'}catch(e){}
+if(location.hash==='#ar')start='ar';else if(location.hash==='#en')start='en';
+applyLang(start);
+document.querySelectorAll('.rv').forEach(el=>{if(!el.classList.contains('in'))rvObs.observe(el)});
+
+/* ---------- copy email ---------- */
+const toast=$('toast');let tt;
+const say=m=>{toast.textContent=m;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('show'),2200)};
+$('cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('osama.mhnashi@gmail.com');say(T[L].copied)}catch(e){say(T[L].copyFail)}});
+}
+</script>
+</body>
+</html>
